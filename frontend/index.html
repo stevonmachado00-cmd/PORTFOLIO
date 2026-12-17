@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stevon Machado — Software &amp; AI Engineering Portfolio</title>
+  <meta
+    name="description"
+    content="Cinematic Software & AI Engineering portfolio of Stevon Machado — Computer Science Engineering student building intelligent systems, backend architectures, and applied AI."
+  />
+
+  <!-- Fonts: Syne, Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Design System & Sections -->
+  <link rel="stylesheet" href="/styles/tokens.css" />
+  <link rel="stylesheet" href="/styles/base.css" />
+  <link rel="stylesheet" href="/styles/sections.css" />
+</head>
+<body>
+  <!-- Atmospheric Cloudy Sky Layers -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <div class="sky-light-rays" aria-hidden="true"></div>
+  <div class="sky-vignette" aria-hidden="true"></div>
+
+  <!-- Corridor Progress HUD -->
+  <aside class="corridor-hud" aria-hidden="true">
+    <span class="hud-stage-label" id="hud-stage-label">00 // ENTRY GATE</span>
+    <div class="hud-track">
+      <div class="hud-fill" id="hud-fill"></div>
+    </div>
+  </aside>
+
+  <!-- Persistent Top Navigation Bar -->
+  <header class="top-nav" id="top-nav">
+    <a href="#home" class="nav-brand">STEVON<span>.</span></a>
+
+    <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+      <a href="#home" class="nav-link is-active">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#skills" class="nav-link">Skills</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#experience" class="nav-link">Experience</a>
+      <a href="#blog" class="nav-link">Blog</a>
+    </nav>
+
+    <div class="nav-right">
+      <a href="#contact" class="nav-contact-link">Contact</a>
+      <button
+        type="button"
+        class="sound-toggle-btn"
+        id="sound-toggle-btn"
+        aria-label="Toggle ambient music"
+        aria-pressed="false"
+      >
+        <span class="sound-bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span id="sound-toggle-label">Sound Off</span>
+      </button>
+      <button
+        type="button"
+        class="ai-trigger-btn"
+        id="ai-trigger-btn"
+        aria-label="Open AI Portfolio Assistant"
+      >
+        <span class="ai-pulse-dot" aria-hidden="true"></span>
+        <span>AI Assistant</span>
+      </button>
+      <button
+        type="button"
+        class="nav-mobile-toggle"
+        id="nav-mobile-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Persistent AI Portfolio Assistant Drawer -->
+  <aside
+    class="assistant-drawer"
+    id="assistant-drawer"
+    aria-hidden="true"
+    aria-label="AI Portfolio Assistant"
+  >
+    <div class="assistant-header">
+      <div class="assistant-title-wrap">
+        <span class="ai-pulse-dot" aria-hidden="true"></span>
+        <span class="assistant-title">Stevon AI Assistant</span>
+      </div>
+      <button type="button" class="assistant-close" id="assistant-close" aria-label="Close assistant">
+        ✕
+      </button>
+    </div>
+
+    <div class="assistant-messages" id="assistant-messages">
+      <div class="chat-msg chat-msg--assistant">Hello! I'm Stevon's AI Portfolio Assistant. Ask me about his skills, projects, education, or how to get in touch.</div>
+    </div>
+
+    <div class="assistant-suggestions">
+      <button type="button" class="suggestion-chip" data-question="What are Stevon's core AI and backend skills?">
+        Core AI &amp; Backend Skills
+      </button>
+      <button type="button" class="suggestion-chip" data-question="Tell me about the Intelligent Supply Chain Control Tower project.">
+        Supply Chain Control Tower
+      </button>
+      <button type="button" class="suggestion-chip" data-question="What is Stevon's educational background?">
+        Education
+      </button>
+    </div>
+
+    <form class="assistant-input-row" id="assistant-form">
+      <input
+        type="text"
+        id="assistant-input"
+        placeholder="Ask about Stevon's work..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="btn-sky btn-sky-primary" style="padding: 0.55rem 1rem; font-size: 0.82rem;">
+        Send
+      </button>
+    </form>
+  </aside>
+
+  <!-- MAIN CORRIDOR JOURNEY -->
+  <main id="corridor-root">
+    <div class="corridor-track" id="corridor-track">
+      <div class="corridor-viewport" id="corridor-viewport">
+        <!-- 00. HOMEPAGE — HERO & ENTRY GATE -->
+        <section id="home" class="corridor-stage hero-stage" data-stage-label="00 // ENTRY GATE">
+          <div class="stage-inner hero-grid">
+            <div class="hero-copy">
+              <div class="hero-kicker">
+                <span class="hero-kicker-dot" aria-hidden="true"></span>
+                <span>MUMBAI, INDIA · OPEN TO OPPORTUNITIES</span>
+              </div>
+
+              <h1 class="hero-name">
+                <span class="hero-name-line"><span>STEVON</span></span>
+                <span class="hero-name-line"><span>MACHADO</span></span>
+              </h1>
+
+              <p class="hero-role">SOFTWARE &amp; AI ENGINEERING STUDENT</p>
+
+              <p class="hero-intro">
+                Building intelligent systems, scalable software, and meaningful digital experiences.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#projects" class="btn-sky btn-sky-primary">Explore Projects</a>
+                <a href="/api/resume" target="_blank" rel="noopener noreferrer" class="btn-sky btn-sky-ghost">
+                  Resume PDF ↗
+                </a>
+              </div>
+
+              <div class="hero-scroll-cue">
+                <span class="scroll-cue-line" aria-hidden="true"></span>
+                <span>Scroll to approach &amp; open the gate</span>
+              </div>
+            </div>
+
+            <!-- Right side stays open to reveal the 3D Architectural Entry Gate in the cloudy sky -->
+            <div aria-hidden="true"></div>
+          </div>
+
+          <!-- Continuous Bottom Skills Ticker -->
+          <div class="skills-ticker-bar" aria-label="Verified technical skills ticker">
+            <div class="ticker-track" id="skills-ticker-track"></div>
+          </div>
+        </section>
+
+    <!-- 01. ABOUT ME (Photo Left / Copy Right) -->
+    <section id="about" class="corridor-stage" data-stage-label="01 // ABOUT ME">
+      <div class="stage-inner split-layout">
+        <div class="portrait-portal">
+          <img
+            src="/assets/portrait.png"
+            alt="Stevon Machado"
+            class="portrait-img"
+            loading="eager"
+          />
+          <div class="portrait-caption">
+            <span>STEVON MACHADO</span>
+            <span>B.TECH CSE</span>
+          </div>
+        </div>
+
+        <div class="about-copy">
+          <p class="section-eyebrow">01 // IDENTITY</p>
+          <h2 class="section-heading">ABOUT ME</h2>
+          <p class="section-body" id="about-summary"></p>
+          <p class="section-body" id="about-goals" style="margin-top: 1rem;"></p>
+
+          <dl class="about-meta-grid">
+            <div class="about-meta-item">
+              <dt>Education</dt>
+              <dd id="about-education">B.Tech Computer Science Engineering — FCRCE</dd>
+            </div>
+            <div class="about-meta-item">
+              <dt>Location</dt>
+              <dd id="about-location">Mumbai, India</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. TECHNICAL SKILLS & ENGINEERING LAB (Tree Left / Lab Right) -->
+    <section id="skills" class="corridor-stage" data-stage-label="02 // SKILLS &amp; LAB">
+      <div class="stage-inner split-layout">
+        <div class="skills-tree-shell">
+          <div>
+            <p class="section-eyebrow" style="margin-bottom: 0.4rem;">INTERACTIVE KNOWLEDGE GRAPH</p>
+            <div id="skills-tree-canvas"></div>
+          </div>
+          <div class="tree-inspector">
+            <div>
+              <div class="tree-inspector-title" id="tree-inspector-title">TECHNICAL SKILLS</div>
+              <div class="tree-inspector-desc" id="tree-inspector-desc">
+                Hover or tap any node to inspect Stevon's verified stack.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-panel">
+          <p class="section-eyebrow">02 // WORKSPACE</p>
+          <h2 class="section-heading">ENGINEERING LAB</h2>
+          <p class="section-body">
+            Hands-on experimentation across backend systems, MLOps drift monitoring, and stateful multi-agent orchestration.
+          </p>
+          <div class="lab-focus-list" id="lab-focus-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. FEATURED PROJECTS (Showcase Left / Flowchart Right) -->
+    <section id="projects" class="corridor-stage" data-stage-label="03 // PROJECTS">
+      <div class="stage-inner split-layout split-layout--reversed">
+        <div class="project-showcase-col">
+          <p class="section-eyebrow">03 // SYSTEMS BUILT</p>
+          <h2 class="section-heading">FEATURED PROJECTS</h2>
+          <div class="project-tabs" id="project-tabs"></div>
+          <div class="project-card-stage" id="project-card-stage"></div>
+        </div>
+
+        <div class="flowchart-shell">
+          <div class="flowchart-header">
+            <span id="flowchart-project-label">SYSTEM ARCHITECTURE</span>
+            <span>DATA &amp; AI FLOW</span>
+          </div>
+          <div id="flowchart-canvas"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. EXPERIENCE & EDUCATION TIMELINE -->
+    <section id="experience" class="corridor-stage" data-stage-label="04 // TIMELINE">
+      <div class="stage-inner">
+        <p class="section-eyebrow">04 // PROGRESSION</p>
+        <h2 class="section-heading">EXPERIENCE &amp; EDUCATION</h2>
+        <div class="timeline-wrap">
+          <div class="timeline-rail" aria-hidden="true">
+            <div class="timeline-rail-fill" id="timeline-rail-fill"></div>
+          </div>
+          <div class="timeline-items" id="timeline-items"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. ENGINEERING BLOG -->
+    <section id="blog" class="corridor-stage" data-stage-label="05 // WRITING">
+      <div class="stage-inner">
+        <p class="section-eyebrow">05 // TECHNICAL NOTES</p>
+        <h2 class="section-heading">ENGINEERING BLOG</h2>
+        <p class="section-body" style="max-width: 640px;">
+          Upcoming technical write-ups documenting lessons from building AI agents, forecasting pipelines, and backend services.
+        </p>
+        <div class="blog-grid" id="blog-grid"></div>
+      </div>
+    </section>
+
+    <!-- 06. CONTACT -->
+    <section id="contact" class="corridor-stage" data-stage-label="06 // CONTACT">
+      <div class="stage-inner contact-grid">
+        <div>
+          <p class="section-eyebrow">06 // CONNECT</p>
+          <h2 class="section-heading">LET'S BUILD SOMETHING TOGETHER.</h2>
+          <p class="section-body">
+            Open to Software Engineering, Backend, Full-Stack, and Applied AI opportunities.
+          </p>
+
+          <div class="contact-channels">
+            <a href="mailto:stevonmachado00@gmail.com" class="contact-channel">
+              <div>
+                <div class="contact-channel-label">Email</div>
+                <div class="contact-channel-value">stevonmachado00@gmail.com</div>
+              </div>
+              <span>↗</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/stevon-machado-/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-channel"
+            >
+              <div>
+                <div class="contact-channel-label">LinkedIn</div>
+                <div class="contact-channel-value">linkedin.com/in/stevon-machado-/</div>
+              </div>
+              <span>↗</span>
+            </a>
+            <a
+              href="https://github.com/stevonmachado00-cmd"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-channel"
+            >
+              <div>
+                <div class="contact-channel-label">GitHub</div>
+                <div class="contact-channel-value">github.com/stevonmachado00-cmd</div>
+              </div>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-field">
+            <label for="contact-name">Name</label>
+            <input type="text" id="contact-name" placeholder="Your name" required />
+          </div>
+          <div class="form-field">
+            <label for="contact-email">Email</label>
+            <input type="email" id="contact-email" placeholder="you@company.com" required />
+          </div>
+          <div class="form-field">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" rows="4" placeholder="Tell me about the role or project..." required></textarea>
+          </div>
+          <button type="submit" class="btn-sky btn-sky-primary">Compose Email Draft</button>
+          <p class="form-note">
+            Validates your message and opens your email client addressed to stevonmachado00@gmail.com.
+          </p>
+          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+        <!-- 07. FINAL EXIT DESTINATION -->
+        <section id="exit-gate" class="exit-stage" data-stage-label="07 // DESTINATION">
+          <div class="exit-destination">
+            <p class="section-eyebrow">FINAL DESTINATION</p>
+            <h2 class="exit-name">STEVON MACHADO</h2>
+            <p class="exit-role">SOFTWARE &amp; AI ENGINEERING STUDENT</p>
+            <p class="exit-statement">
+              Building intelligent systems, scalable backend architectures, and applied AI experiences. Open to Software Engineering and AI Engineering opportunities.
+            </p>
+            <p class="exit-contact-line">
+              Mumbai, India · stevonmachado00@gmail.com · +91 98923528784
+            </p>
+
+            <div class="pill-actions" aria-label="Direct social and contact links">
+              <a
+                href="https://www.linkedin.com/in/stevon-machado-/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="pill-btn"
+              >
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                  <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+
+              <a
+                href="https://github.com/stevonmachado00-cmd"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="pill-btn"
+              >
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                </svg>
+                <span>GitHub</span>
+              </a>
+
+              <a href="mailto:stevonmachado00@gmail.com" class="pill-btn">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+                <span>Email</span>
+              </a>
+
+              <a href="tel:+9198923528784" class="pill-btn">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <span>Phone</span>
+              </a>
+
+              <a
+                href="/api/resume"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="pill-btn pill-btn--accent"
+              >
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/>
+                </svg>
+                <span>Resume</span>
+              </a>
+            </div>
+
+            <div class="exit-meta-bar">
+              <span>© 2026 Stevon Machado</span>
+              <a href="#home" class="footer-top-btn">Back to Top ↑</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Minimal Closing Strip -->
+  <footer class="site-footer site-footer--minimal">
+    <div class="footer-inner footer-bottom">
+      <span>STEVON MACHADO · SOFTWARE &amp; AI ENGINEERING STUDENT</span>
+      <a href="#home" class="footer-top-btn">RETURN TO ENTRY GATE ↑</a>
+    </div>
+  </footer>
+
+  <!-- Three.js, GSAP, ScrollTrigger & Lenis -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

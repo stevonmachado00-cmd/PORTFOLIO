@@ -1,0 +1,94 @@
+{
+  "fetched_at": 1797518873.306518,
+  "username": "stevonmachado00-cmd",
+  "profile_url": "https://github.com/stevonmachado00-cmd",
+  "bio": "",
+  "public_repos_count": 7,
+  "followers": 0,
+  "repos": [
+    {
+      "name": "Nexora_college_round",
+      "description": "No description provided.",
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-10-11T07:31:10Z",
+      "url": "https://github.com/stevonmachado00-cmd/Nexora_college_round",
+      "homepage": ""
+    },
+    {
+      "name": "BNB26_Nexora_Internal_round",
+      "description": "No description provided.",
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-10-04T05:22:27Z",
+      "url": "https://github.com/stevonmachado00-cmd/BNB26_Nexora_Internal_round",
+      "homepage": ""
+    },
+    {
+      "name": "intelligent-supply-chain",
+      "description": "No description provided.",
+      "language": "Python",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-09-20T10:47:25Z",
+      "url": "https://github.com/stevonmachado00-cmd/intelligent-supply-chain",
+      "homepage": ""
+    },
+    {
+      "name": "ML-PROJECT",
+      "description": "End-to-end Machine Learning project for student performance prediction using CatBoost, with data pipeline and Flask web deployment.",
+      "language": "Jupyter Notebook",
+      "topics": [
+        "catboost",
+        "data-science",
+        "flask",
+        "ma",
+        "python",
+        "student-prediction"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-07-26T13:55:42Z",
+      "url": "https://github.com/stevonmachado00-cmd/ML-PROJECT",
+      "homepage": ""
+    },
+    {
+      "name": "movie-recommender",
+      "description": "A content-based Movie Recommender System developed using Python, Scikit-learn, Text Vectorization, and Streamlit.",
+      "language": "Jupyter Notebook",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-07-26T13:55:24Z",
+      "url": "https://github.com/stevonmachado00-cmd/movie-recommender",
+      "homepage": ""
+    },
+    {
+      "name": "Customer_service_agent-",
+      "description": "No description provided.",
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-07-26T13:55:01Z",
+      "url": "https://github.com/stevonmachado00-cmd/Customer_service_agent-",
+      "homepage": ""
+    },
+    {
+      "name": "LeakLens_Ai",
+      "description": "No description provided.",
+      "language": "Python",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "updated_at": "2026-07-25T15:53:19Z",
+      "url": "https://github.com/stevonmachado00-cmd/LeakLens_Ai",
+      "homepage": ""
+    }
+  ]
+}

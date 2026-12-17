@@ -1,0 +1,48 @@
+:root {
+  /* Luminous Atmospheric Sky & Cloud Palette */
+  --sky-zenith: #06142e;
+  --sky-deep: #0b2248;
+  --sky-mid: #133970;
+  --sky-horizon: #1e569e;
+  --sky-glow: #38bdf8;
+  --cloud-lit: rgba(205, 242, 255, 0.22);
+  --cloud-shadow: rgba(10, 28, 62, 0.55);
+
+  /* Typography Colors */
+  --text-primary: #93e7ff;
+  --text-primary-bright: #d4f5ff;
+  --text-white: #f4f9ff;
+  --text-secondary: #b6cde6;
+  --text-muted: #7c9bc0;
+
+  /* Accents & Volumetric Illumination */
+  --accent-electric: #38bdf8;
+  --accent-cyan: #67e8f9;
+  --accent-azure: #3b82f6;
+  --accent-glow: rgba(56, 189, 248, 0.35);
+  --border-subtle: rgba(147, 231, 255, 0.18);
+  --border-active: rgba(147, 231, 255, 0.5);
+  --surface-panel: rgba(9, 28, 60, 0.58);
+  --surface-panel-solid: #0a2044;
+
+  /* Typography Families */
+  --font-display: "Syne", "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Layout & Spacing */
+  --nav-height: 76px;
+  --container-max: 1360px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  /* Z-index layers */
+  --z-sky: 0;
+  --z-corridor: 5;
+  --z-stage: 10;
+  --z-hud: 40;
+  --z-nav: 50;
+  --z-assistant: 70;
+}
